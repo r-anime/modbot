@@ -106,6 +106,11 @@ def update_post(existing_post: PostModel, reddit_post: Submission) -> PostModel:
     if reddit_post.removed_by_category in ("deleted", "content_takedown") or reddit_post.removal_reason in ("legal",):
         non_update_fields.append("body")
 
+    # Reddit can return a deletion placeholder even when the original body is already saved.
+    # Keep that body regardless of whether the deletion metadata is populated.
+    if getattr(reddit_post, "selftext", None) in ("[deleted]", "[removed]") and existing_post.body not in (None, ""):
+        non_update_fields.append("body")
+
     for field in new_post.columns:
         if field in non_update_fields:
             continue
