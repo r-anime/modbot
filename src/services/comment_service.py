@@ -112,6 +112,11 @@ def update_comment(existing_comment: CommentModel, reddit_comment: Comment) -> C
     if getattr(reddit_comment, "removal_reason", None) in ("legal",) or reddit_comment.author is None:
         non_update_fields.append("body")
 
+    # Reddit can return a deletion placeholder even when the original body is already saved.
+    # Keep that body regardless of whether the deletion metadata is populated.
+    if getattr(reddit_comment, "body", None) in ("[deleted]", "[removed]") and existing_comment.body not in (None, ""):
+        non_update_fields.append("body")
+
     for field in new_comment.columns:
         if field in non_update_fields:
             continue
