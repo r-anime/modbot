@@ -2,7 +2,7 @@ praw==8.0.3
 psycopg2-binary==2.9.13
 requests==2.34.2
 SQLAlchemy==2.1.10
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 mintotp==0.3.0
 humanize==4.17.0
 pika==1.5.2
